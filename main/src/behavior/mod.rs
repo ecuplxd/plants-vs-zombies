@@ -1,4 +1,3 @@
-pub mod Interval;
 pub mod click;
 pub mod collision;
 pub mod cycle;

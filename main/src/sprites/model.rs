@@ -70,6 +70,75 @@ pub trait Update {
     }
 
     fn set_shoot(&mut self, _shoot: bool) {}
+
+    fn get_life(&self) -> f64 {
+        0.0
+    }
+
+    fn set_life(&mut self, _life: f64) {}
+
+    fn get_attack(&self) -> f64 {
+        0.0
+    }
+
+    fn set_hurt(&mut self, _now: f64) {}
+
+    fn update_hurt(&mut self, _now: f64) {}
+
+    fn die(&mut self, _now: f64) {}
+
+    fn is_dying(&self) -> bool {
+        false
+    }
+
+    fn should_remove(&self, _now: f64) -> bool {
+        false
+    }
+
+    fn stats(&self) -> PlantStats {
+        PlantStats::default()
+    }
+
+    fn planted_time(&self) -> f64 {
+        0.0
+    }
+
+    fn set_planted_time(&mut self, _now: f64) {}
+
+    fn is_armed(&self) -> bool {
+        false
+    }
+
+    fn set_armed(&mut self, _armed: bool) {}
+
+    fn next_action_time(&self) -> f64 {
+        0.0
+    }
+
+    fn set_next_action_time(&mut self, _now: f64) {}
+
+    fn slow(&mut self, _until: f64) {}
+
+    fn speed_factor(&self, _now: f64) -> f64 {
+        1.0
+    }
+
+    fn can_vault(&self) -> bool {
+        false
+    }
+
+    fn do_vault(&mut self) {}
+}
+
+#[derive(Debug, Default, Clone, Copy)]
+pub struct PlantStats {
+    pub cost: u32,
+    pub cooldown: f64,
+    pub damage: f64,
+    pub slow: f64,
+    pub explode_delay: f64,
+    pub arm_delay: f64,
+    pub chew_time: f64,
 }
 
 /* *************** Struct *************** */
@@ -179,7 +248,7 @@ impl SpriteCell {
     }
 
     pub fn new_from_json(json: &JsValue) -> HashMap<String, Vec<SpriteCell>> {
-        json.into_serde().unwrap()
+        crate::util::from_js_json(json)
     }
 }
 
@@ -198,6 +267,24 @@ pub struct SpriteData {
     pub order: usize,
     #[serde(default)]
     pub collision_margin: CollisionMargin,
+    #[serde(default = "default_life")]
+    pub life: f64,
+    #[serde(default)]
+    pub attack: f64,
+    #[serde(default)]
+    pub cost: u32,
+    #[serde(default)]
+    pub cooldown: f64,
+    #[serde(default)]
+    pub damage: f64,
+    #[serde(default)]
+    pub slow: f64,
+    #[serde(default)]
+    pub explode_delay: f64,
+    #[serde(default)]
+    pub arm_delay: f64,
+    #[serde(default)]
+    pub chew_time: f64,
 }
 
 fn default_visible() -> bool {
@@ -206,6 +293,10 @@ fn default_visible() -> bool {
 
 fn default_scale() -> f64 {
     1.0
+}
+
+fn default_life() -> f64 {
+    100.0
 }
 
 impl SpriteData {
@@ -219,11 +310,20 @@ impl SpriteData {
             scale: 1.0,
             order: 0,
             collision_margin: Default::default(),
+            life: default_life(),
+            attack: 0.0,
+            cost: 0,
+            cooldown: 0.0,
+            damage: 0.0,
+            slow: 0.0,
+            explode_delay: 0.0,
+            arm_delay: 0.0,
+            chew_time: 0.0,
         }
     }
 
     pub fn new_from_json(json: &JsValue) -> HashMap<String, SpriteData> {
-        json.into_serde().unwrap()
+        crate::util::from_js_json(json)
     }
 }
 

@@ -49,10 +49,10 @@ impl<'a> Loader<'a> {
 
     pub async fn load_json(&self, url: &str) -> Result<JsValue, EngineError> {
         // https://rustwasm.github.io/wasm-bindgen/examples/fetch.html
-        let mut opts = RequestInit::new();
+        let opts = RequestInit::new();
 
-        opts.method("GET");
-        opts.mode(RequestMode::Cors);
+        opts.set_method("GET");
+        opts.set_mode(RequestMode::Cors);
 
         let request = Request::new_with_str_and_init(&url, &opts)?;
 

@@ -1,4 +1,5 @@
 use crate::{
+    behavior::model::BehaviorType,
     builder::Builder,
     loc::Loc,
     model::LocInfo,
@@ -42,21 +43,11 @@ impl LevelScene {
         return sprites;
     }
 
-    pub fn plant_card(builder: &Builder, card_names: &Vec<String>) -> Vec<SpriteWrap> {
-        let card_names: Vec<&str> = card_names.iter().map(|s| s.as_ref()).collect();
-        let plant_pos = Loc::put_increase_y(0.0, 0.0, 60.0, card_names.len())
-            .into_iter()
-            .map(|pos| vec![pos])
-            .collect();
-
-        return builder.from_names_and_poss("card", card_names, plant_pos);
-    }
-
     pub fn plant_seed(builder: &Builder, card_names: &Vec<String>) -> Vec<SpriteWrap> {
         let scale = 0.725;
         let card_names: Vec<&str> = card_names.iter().map(|s| s.as_ref()).collect();
         let plant_pos = Loc::put_increase_x(
-            30.0,
+            120.0,
             115.0,
             scale * 100.0,
             card_names.len(),
@@ -68,7 +59,17 @@ impl LevelScene {
         .collect();
         let plants = builder.from_names_and_poss("card", card_names, plant_pos);
 
-        return plants;
+        return plants
+            .into_iter()
+            .map(|mut plant| {
+                plant.update_loc(99, 99);
+                // 种子卡片不允许被拖动
+                plant.behaviors
+                    .retain(|behavior| behavior.name() != BehaviorType::Drag);
+
+                plant
+            })
+            .collect();
     }
 
     pub fn plants(builder: &Builder, plants: &Vec<LocInfo>) -> Vec<SpriteWrap> {
@@ -99,5 +100,9 @@ impl LevelScene {
         let sun = builder.create_sprite("interface", "Sun", Some(sun_data));
 
         sun
+    }
+
+    pub fn zombies_won(builder: &Builder) -> Vec<SpriteWrap> {
+        return builder.from_names("interface", vec!["ZombiesWon"]);
     }
 }

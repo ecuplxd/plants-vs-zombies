@@ -1,17 +1,59 @@
 {
+  "zombie/Zombie1": {
+    "constructor": "ZombieSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 200,
+    "attack": 100,
+    "behaviors": [
+      { "name": "Cycle", "duration": 120 },
+      {
+        "name": "Switch",
+        "switch_cells": [
+          "zombie/ZombieWalk1",
+          "zombie/ZombieAttack",
+          "zombie/ZombieDie"
+        ]
+      },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
+      { "name": "Collision" }
+    ]
+  },
+  "zombie/FlagZombie": {
+    "constructor": "ZombieSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 200,
+    "attack": 100,
+    "behaviors": [
+      { "name": "Cycle", "duration": 120 },
+      {
+        "name": "Switch",
+        "switch_cells": [
+          "zombie/FlagZombieWalk",
+          "zombie/FlagZombieAttack",
+          "zombie/ZombieDie"
+        ]
+      },
+      { "name": "Walk", "rate": 25, "duration": 1000 },
+      { "name": "Collision" }
+    ],
+    "collision_margin": { "left": 40, "top": 5, "right": 10, "bottom": 5 }
+  },
   "zombie/ConeheadZombie": {
     "constructor": "ZombieSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 560,
+    "attack": 100,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
       {
         "name": "Switch",
         "switch_cells": [
           "zombie/ConeheadZombieWalk",
-          "zombie/ConeheadZombieAttack"
+          "zombie/ConeheadZombieAttack",
+          "zombie/ZombieDie"
         ]
       },
-      { "name": "Walk", "rate": 10, "duration": 1000 },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
       { "name": "Collision" }
     ],
     "collision_margin": { "left": 30, "top": 5, "right": 10, "bottom": 5 }
@@ -19,60 +61,96 @@
   "zombie/BucketheadZombie": {
     "constructor": "ZombieSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 1300,
+    "attack": 100,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
       {
         "name": "Switch",
         "switch_cells": [
           "zombie/BucketheadZombieWalk",
-          "zombie/BucketheadZombieAttack"
+          "zombie/BucketheadZombieAttack",
+          "zombie/ZombieDie"
         ]
       },
-      { "name": "Walk", "rate": 9, "duration": 1000 },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
       { "name": "Collision" }
     ],
     "collision_margin": { "left": 30, "top": 5, "right": 10, "bottom": 5 }
   },
-  "zombie/FlagZombie": {
-    "constructor": "ZombieSprite",
-    "pos": [{ "left": 0, "top": 0 }],
-    "behaviors": [
-      { "name": "Cycle", "duration": 120 },
-      {
-        "name": "Switch",
-        "switch_cells": ["zombie/FlagZombieWalk", "zombie/FlagZombieAttack"]
-      },
-      { "name": "Walk", "rate": 8, "duration": 1000 },
-      { "name": "Collision" }
-    ],
-    "collision_margin": { "left": 40, "top": 5, "right": 10, "bottom": 5 }
-  },
   "zombie/ScreenDoorZombie": {
     "constructor": "ZombieSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 1100,
+    "attack": 100,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
       {
         "name": "Switch",
         "switch_cells": [
           "zombie/ScreenDoorZombieWalk",
-          "zombie/ScreenDoorZombieAttack"
+          "zombie/ScreenDoorZombieAttack",
+          "zombie/ZombieDie"
         ]
       },
-      { "name": "Walk", "rate": 12, "duration": 1000 },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
       { "name": "Collision" }
     ]
   },
-  "zombie/Zombie1": {
+  "zombie/PoleVaultingZombie": {
     "constructor": "ZombieSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 500,
+    "attack": 100,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
       {
         "name": "Switch",
-        "switch_cells": ["zombie/ZombieWalk1", "zombie/ZombieAttack"]
+        "switch_cells": [
+          "zombie/PoleVaultingZombieWalk",
+          "zombie/PoleVaultingZombieAttack",
+          "zombie/PoleVaultingZombieDie"
+        ]
       },
-      { "name": "Walk", "rate": 5, "duration": 1000 },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
+      { "name": "Collision" }
+    ]
+  },
+  "zombie/NewspaperZombie": {
+    "constructor": "ZombieSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "attack": 100,
+    "behaviors": [
+      { "name": "Cycle", "duration": 120 },
+      {
+        "name": "Switch",
+        "switch_cells": [
+          "zombie/NewspaperZombieHeadwalk0",
+          "zombie/NewspaperZombieHeadattack0",
+          "zombie/NewspaperZombieDie"
+        ]
+      },
+      { "name": "Walk", "rate": 17, "duration": 1000 },
+      { "name": "Collision" }
+    ]
+  },
+  "zombie/FootballZombie": {
+    "constructor": "ZombieSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 1670,
+    "attack": 100,
+    "behaviors": [
+      { "name": "Cycle", "duration": 120 },
+      {
+        "name": "Switch",
+        "switch_cells": [
+          "zombie/FootballZombieRun",
+          "zombie/FootballZombieAttack",
+          "zombie/FootballZombieDie"
+        ]
+      },
+      { "name": "Walk", "rate": 40, "duration": 1000 },
       { "name": "Collision" }
     ]
   }

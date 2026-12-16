@@ -1,9 +1,10 @@
 use web_sys::CanvasRenderingContext2d;
 
 use crate::{
+    artists::model::Draw,
     behavior::model::{Behavior, BehaviorType},
     callback::ErasedFnPointer,
-    model::{Interface, SpriteType},
+    model::SpriteType,
 };
 
 use super::model::{DrawInfo, Offset, Pos, Update};
@@ -11,11 +12,16 @@ use super::model::{DrawInfo, Offset, Pos, Update};
 pub struct SpriteWrap {
     pub sprite: Box<dyn Update>,
     pub behaviors: Vec<Box<dyn Behavior>>,
+    pub preview: bool,
 }
 
 impl SpriteWrap {
     pub fn new(sprite: Box<dyn Update>, behaviors: Vec<Box<dyn Behavior>>) -> SpriteWrap {
-        SpriteWrap { behaviors, sprite }
+        SpriteWrap {
+            behaviors,
+            sprite,
+            preview: false,
+        }
     }
 
     pub fn find_sprite_behaviors(
@@ -65,9 +71,13 @@ impl SpriteWrap {
     }
 
     pub fn before_update(&mut self, now: f64) {
+        self.sprite.update_hurt(now);
+
         match self.sprite.name() {
             SpriteType::Zombie(_) => {
-                self.toggle_behaviors(&vec![BehaviorType::Walk], !self.is_collision(), now);
+                let walking = !self.is_collision() && !self.sprite.is_dying();
+
+                self.toggle_behaviors(&vec![BehaviorType::Walk], walking, now);
             }
             _ => (),
         }
@@ -133,6 +143,10 @@ impl SpriteWrap {
         return self.sprite.is_visible();
     }
 
+    pub fn toggle(&mut self) {
+        self.sprite.toggle();
+    }
+
     pub fn name(&self) -> SpriteType {
         return self.sprite.name();
     }
@@ -160,6 +174,14 @@ impl SpriteWrap {
         return self.sprite.get_loc();
     }
 
+    pub fn update_loc(&mut self, row: usize, col: usize) {
+        self.sprite.update_loc(row, col);
+    }
+
+    pub fn get_read_artist(&self) -> &dyn Draw {
+        return self.sprite.get_read_artist();
+    }
+
     pub fn is_collision(&self) -> bool {
         self.sprite.is_collision()
     }
@@ -168,19 +190,16 @@ impl SpriteWrap {
         self.sprite.is_clicked()
     }
 
-    pub fn is_plant(&self) -> bool {
-        match self.sprite.name() {
-            SpriteType::Interface(Interface::LawnCleaner) => true,
-            SpriteType::Plant(_) => true,
-            _ => false,
-        }
+    pub fn is_dying(&self) -> bool {
+        self.sprite.is_dying()
     }
 
     pub fn can_check_collision(&self) -> bool {
-        self.is_visible() && self.has_behavior(BehaviorType::Collision)
+        self.is_visible() && self.has_behavior(BehaviorType::Collision) && !self.sprite.is_dying()
     }
 
     pub fn can_candidate_for_collision(&self) -> bool {
-        self.is_visible() && self.is_plant()
+        // 只有草坪上的植物才参与僵尸碰撞，卡片和子弹的 loc 为 (99, 99)
+        self.is_visible() && matches!(self.name(), SpriteType::Plant(_))
     }
 }

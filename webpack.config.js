@@ -29,7 +29,11 @@ module.exports = {
     asyncWebAssembly: true,
   },
   devServer: {
+    static: {
+      directory: path.resolve(__dirname),
+      publicPath: '/',
+    },
     compress: true,
-    port: 5000,
+    port: 8080,
   },
 };

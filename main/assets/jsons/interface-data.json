@@ -79,7 +79,7 @@
       { "name": "Click" },
       {
         "name": "Walk",
-        "rate": 20,
+        "rate": 60,
         "direction": "Vertical",
         "distance": 300
       }
@@ -168,5 +168,11 @@
     "pos": [{ "left": 735, "top": 572 }],
     "behaviors": [],
     "order": 1
+  },
+  "interface/ZombiesWon": {
+    "constructor": "Sprite",
+    "pos": [{ "left": 201, "top": 80 }],
+    "behaviors": [],
+    "order": 99
   }
 }

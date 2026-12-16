@@ -8,7 +8,7 @@ use crate::{
     sprites::model::{CollisionMargin, Pos, SpriteCell},
 };
 
-use super::model::{Draw, Resource, Stroke};
+use super::model::{Draw, Resource, Stroke, DEBUG_STROKE};
 
 pub struct Artist {
     pub image: Rc<HtmlImageElement>,
@@ -164,7 +164,10 @@ impl Draw for Artist {
 
         if let Some(cell) = cell {
             self.draw_image(context, pos, cell);
-            self.rect(context, pos, cell, self.scale, collision_margin);
+
+            if DEBUG_STROKE {
+                self.rect(context, pos, cell, self.scale, collision_margin);
+            }
         }
     }
 

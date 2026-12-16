@@ -2,27 +2,24 @@
   "plant/Peashooter": {
     "constructor": "PlantSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 100,
+    "cooldown": 7500,
+    "damage": 20,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
-      { "name": "Interval", "interval": 4500 }
+      { "name": "Interval", "interval": 1400 }
     ]
-  },
-  "plant/Torchwood": {
-    "constructor": "PlantSprite",
-    "pos": [{ "left": 0, "top": 0 }],
-    "behaviors": [{ "name": "Cycle", "duration": 120 }]
-  },
-  "plant/WallNut": {
-    "constructor": "PlantSprite",
-    "pos": [{ "left": 0, "top": 0 }],
-    "behaviors": [{ "name": "Cycle", "duration": 120 }]
   },
   "plant/SunFlower1": {
     "constructor": "PlantSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 50,
+    "cooldown": 7500,
     "behaviors": [
       { "name": "Cycle", "duration": 100 },
-      { "name": "Interval", "interval": 7200 },
+      { "name": "Interval", "interval": 24000 },
       {
         "name": "Switch",
         "infinite": false,
@@ -34,10 +31,86 @@
   "plant/SnowPea": {
     "constructor": "PlantSprite",
     "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 175,
+    "cooldown": 7500,
+    "damage": 20,
+    "slow": 3000,
     "behaviors": [
       { "name": "Cycle", "duration": 120 },
-      { "name": "Interval", "interval": 6000 }
+      { "name": "Interval", "interval": 1400 }
     ]
+  },
+  "plant/Repeater": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 200,
+    "cooldown": 7500,
+    "damage": 20,
+    "behaviors": [
+      { "name": "Cycle", "duration": 120 },
+      { "name": "Interval", "interval": 1400 }
+    ]
+  },
+  "plant/CherryBomb": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 150,
+    "cooldown": 50000,
+    "explode_delay": 1200,
+    "behaviors": [{ "name": "Cycle", "duration": 120 }]
+  },
+  "plant/PotatoMine": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 25,
+    "cooldown": 30000,
+    "arm_delay": 14000,
+    "behaviors": []
+  },
+  "plant/Chomper": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 150,
+    "cooldown": 7500,
+    "chew_time": 42000,
+    "behaviors": [{ "name": "Cycle", "duration": 150 }]
+  },
+  "plant/WallNut": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 4000,
+    "cost": 50,
+    "cooldown": 30000,
+    "behaviors": [{ "name": "Cycle", "duration": 120 }]
+  },
+  "plant/Torchwood": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 300,
+    "cost": 175,
+    "cooldown": 7500,
+    "behaviors": [{ "name": "Cycle", "duration": 120 }]
+  },
+  "plant/PumpkinHead": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 4000,
+    "cost": 125,
+    "cooldown": 30000,
+    "behaviors": [{ "name": "Cycle", "duration": 120 }]
+  },
+  "plant/TallNut": {
+    "constructor": "PlantSprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "life": 8000,
+    "cost": 125,
+    "cooldown": 30000,
+    "behaviors": [{ "name": "Cycle", "duration": 120 }]
   },
   "plant/PB100": {
     "constructor": "PlantSprite",

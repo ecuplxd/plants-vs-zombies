@@ -18,7 +18,7 @@ use crate::behavior::{hover::HoverBehavior, model::Behavior};
 use crate::callback::ErasedFnPointer;
 use crate::loc::Loc;
 use crate::model::{LocInfo, SpriteType};
-use crate::sprites::model::{CollisionMargin, DrawInfo, Pos, SpriteCell, SpriteData};
+use crate::sprites::model::{CollisionMargin, DrawInfo, PlantStats, Pos, SpriteCell, SpriteData};
 use crate::sprites::plants::plant::PlantSprite;
 use crate::sprites::sprite::Sprite;
 use crate::sprites::sprite_wrap::SpriteWrap;
@@ -76,6 +76,15 @@ impl Builder {
             scale,
             order,
             collision_margin,
+            life,
+            attack,
+            cost,
+            cooldown,
+            damage,
+            slow,
+            explode_delay,
+            arm_delay,
+            chew_time,
             ..
         } = match sprite_data {
             Some(sprite_data) => sprite_data,
@@ -112,14 +121,23 @@ impl Builder {
                 "ZombieSprite" => {
                     // https://stackoverflow.com/questions/38302270/why-does-the-address-of-an-object-change-across-methods
                     // 必须先 Box 不能先给 zombie 注册回调再 Box
-                    let mut zombie = Box::new(ZombieSprite::new(sprite));
+                    let mut zombie = Box::new(ZombieSprite::new(sprite, life, attack));
 
                     Builder::register_zombie_callback(&mut zombie, &mut behaviors);
 
                     sprites.push(SpriteWrap::new(zombie, behaviors));
                 }
                 "PlantSprite" => {
-                    let mut plant = Box::new(PlantSprite::new(sprite));
+                    let stats = PlantStats {
+                        cost,
+                        cooldown,
+                        damage,
+                        slow,
+                        explode_delay,
+                        arm_delay,
+                        chew_time,
+                    };
+                    let mut plant = Box::new(PlantSprite::new(sprite, life, stats));
 
                     Builder::register_plant_callback(&mut plant, &mut behaviors);
 

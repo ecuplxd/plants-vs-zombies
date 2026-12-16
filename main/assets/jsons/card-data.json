@@ -47,5 +47,33 @@
     "behaviors": [{ "name": "Click" }, { "name": "Drag" }],
     "scale": 0.725,
     "order": 1
+  },
+  "card/CherryBomb": {
+    "constructor": "Sprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "behaviors": [{ "name": "Click" }, { "name": "Drag" }],
+    "scale": 0.725,
+    "order": 1
+  },
+  "card/PotatoMine": {
+    "constructor": "Sprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "behaviors": [{ "name": "Click" }, { "name": "Drag" }],
+    "scale": 0.725,
+    "order": 1
+  },
+  "card/Chomper": {
+    "constructor": "Sprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "behaviors": [{ "name": "Click" }, { "name": "Drag" }],
+    "scale": 0.725,
+    "order": 1
+  },
+  "card/Repeater": {
+    "constructor": "Sprite",
+    "pos": [{ "left": 0, "top": 0 }],
+    "behaviors": [{ "name": "Click" }, { "name": "Drag" }],
+    "scale": 0.725,
+    "order": 1
   }
 }

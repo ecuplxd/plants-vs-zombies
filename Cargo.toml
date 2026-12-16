@@ -1,6 +1,12 @@
 [workspace]
+resolver = "3"
 
 members = [
     "main",
     "derives",
 ]
+
+[profile.release]
+opt-level = 'z'
+lto = true
+panic = 'abort'

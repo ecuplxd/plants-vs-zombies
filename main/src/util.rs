@@ -24,6 +24,16 @@ pub fn get_random_int(min: f64, max: f64) -> f64 {
     return Math::floor(Math::random() * (max - min)) + min;
 }
 
+pub fn from_js_json<T>(json: &JsValue) -> T
+where
+    T: for<'de> serde::Deserialize<'de>,
+{
+    let text = js_sys::JSON::stringify(json).expect("json stringify failed");
+    let text = text.as_string().expect("json to string failed");
+
+    serde_json::from_str(&text).expect("json parse failed")
+}
+
 #[macro_export]
 macro_rules! log {
     ($($t:tt)*) => {

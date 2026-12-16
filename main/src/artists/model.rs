@@ -2,6 +2,9 @@ use web_sys::CanvasRenderingContext2d;
 
 use crate::sprites::model::{CollisionMargin, Pos, SpriteCell};
 
+/// 调试开关：绘制碰撞框与点击轮廓
+pub const DEBUG_STROKE: bool = false;
+
 pub trait Stroke {
     fn rect(
         &self,
@@ -21,7 +24,7 @@ pub trait Stroke {
 
         context.save();
 
-        context.set_stroke_style(&"#00CCFF".into());
+        context.set_stroke_style_str("#00CCFF");
         context.stroke_rect(
             pos.left + left,
             pos.top + top,
@@ -29,7 +32,7 @@ pub trait Stroke {
             height - bottom - top,
         );
 
-        context.set_stroke_style(&"#FF0000".into());
+        context.set_stroke_style_str("#FF0000");
         context.stroke_rect(pos.left, pos.top, width, height);
 
         context.restore();
@@ -43,7 +46,10 @@ pub trait Stroke {
         context.save();
 
         context.begin_path();
-        context.set_stroke_style(&"#00CCFF".into());
+
+        if DEBUG_STROKE {
+            context.set_stroke_style_str("#00CCFF");
+        }
 
         context.move_to(points[0].left, points[1].top);
 
@@ -53,7 +59,10 @@ pub trait Stroke {
             .for_each(|path| context.line_to(path.left, path.top));
 
         context.close_path();
-        context.stroke();
+
+        if DEBUG_STROKE {
+            context.stroke();
+        }
 
         context.restore();
     }

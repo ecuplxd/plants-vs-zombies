@@ -31,6 +31,7 @@ pub enum Interface {
     FlagMeterParts2,
     FlagMeterLevelProgress,
     SelectCardButton,
+    ZombiesWon,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -160,6 +161,7 @@ impl SpriteType {
             "FlagMeterParts2" => SpriteType::Interface(Interface::FlagMeterParts2),
             "FlagMeterLevelProgress" => SpriteType::Interface(Interface::FlagMeterLevelProgress),
             "SelectCardButton" => SpriteType::Interface(Interface::SelectCardButton),
+            "ZombiesWon" => SpriteType::Interface(Interface::ZombiesWon),
             // Plant
             "Blover" => SpriteType::Plant(Plant::Blover),
             "BoomWallNut" => SpriteType::Plant(Plant::BoomWallNut),
@@ -266,35 +268,75 @@ impl fmt::Display for Event {
 pub type LocInfo = (String, usize, usize);
 
 #[derive(Debug, Default, Clone, Deserialize)]
+pub struct WaveData {
+    /// 战斗开始后的刷新时间（毫秒）
+    pub delay: f64,
+    #[serde(default)]
+    pub is_flag: bool,
+    pub zombies: Vec<LocInfo>,
+}
+
+#[derive(Debug, Default, Clone, Deserialize)]
 pub struct LevelData {
     pub name: String,
     pub scenes: Vec<String>,
     pub flag_num: usize,
+    #[serde(default = "default_initial_sun")]
+    pub initial_sun: u32,
     pub plant_cards: Vec<String>,
+    #[serde(default)]
     pub plants: Vec<LocInfo>,
+    #[serde(default)]
     pub zombies: Vec<LocInfo>,
+    #[serde(default)]
+    pub waves: Vec<WaveData>,
+    #[serde(default = "default_lanes")]
+    pub lanes: usize,
+    #[serde(default)]
+    pub fixed_cards: bool,
+    #[serde(default)]
+    pub conveyor: bool,
+    #[serde(default)]
+    pub bowling: bool,
+}
+
+fn default_lanes() -> usize {
+    5
+}
+
+fn default_initial_sun() -> u32 {
+    150
 }
 
 impl LevelData {
     pub fn new_default() -> LevelData {
         LevelData {
             flag_num: 2,
+            initial_sun: default_initial_sun(),
             ..Default::default()
         }
     }
 
     pub fn new_from_json(json: &JsValue) -> Vec<LevelData> {
-        json.into_serde().unwrap()
+        crate::util::from_js_json(json)
     }
+}
+
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub enum Scene {
+    #[default]
+    Home,
+    LevelSelect,
+    LevelPrepare,
+    ChoosingCard,
+    Battle,
+    LevelClear,
+    GameOver,
 }
 
 #[derive(Debug, Default)]
 pub struct State {
-    pub home_ready: bool,
-    pub preparing: bool,
-    pub over: bool,
-    pub paused: bool,
-    pub in_home_scene: bool,
+    pub scene: Scene,
     pub selected_card: bool,
     pub max_sun: usize,
     pub cur_sun: usize,
@@ -303,7 +345,7 @@ pub struct State {
 impl State {
     pub fn new() -> State {
         State {
-            in_home_scene: true,
+            scene: Scene::Home,
             max_sun: 10,
             ..Default::default()
         }
@@ -313,11 +355,12 @@ impl State {
 #[derive(Debug, Clone, Copy)]
 pub enum Callback {
     ShowReady,
-    TurnToLevelPrepareScene,
+    TurnToLevelSelectScene,
     ChoosePlantCard,
     BattleSetup,
     ResetCardSelect,
     SelectPlantSeed,
+    CardClick,
     StartBattle,
     CollectSun,
 }

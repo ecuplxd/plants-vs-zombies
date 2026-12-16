@@ -54,16 +54,6 @@ impl Loc {
         return pos;
     }
 
-    pub fn put_increase_y(x: f64, begin: f64, step: f64, count: usize) -> Vec<Pos> {
-        let mut pos: Vec<Pos> = vec![];
-
-        for i in 0..count {
-            pos.push(Pos::new(x, begin + i as f64 * step));
-        }
-
-        return pos;
-    }
-
     pub fn get_col_by_x(x: f64) -> usize {
         let col = COL_X_COORD.iter().position(|col| *col > x);
 

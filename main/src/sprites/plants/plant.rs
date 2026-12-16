@@ -2,7 +2,7 @@ use crate::{
     artists::model::Draw,
     model::SpriteType,
     sprites::{
-        model::{DrawInfo, Offset, Pos, Update},
+        model::{DrawInfo, Offset, PlantStats, Pos, Update},
         sprite::Sprite,
     },
 };
@@ -14,17 +14,29 @@ pub struct PlantSprite {
     switched: bool,
     gen_sun: bool,
     shoot: bool,
+    hurt_until: f64,
+    alpha: f64,
+    stats: PlantStats,
+    planted_time: f64,
+    armed: bool,
+    next_action_time: f64,
 }
 
 impl PlantSprite {
-    pub fn new(sprite: Sprite) -> PlantSprite {
+    pub fn new(sprite: Sprite, life: f64, stats: PlantStats) -> PlantSprite {
         PlantSprite {
-            life: 100.0,
+            life,
             attack: 1.0,
             sprite,
             switched: false,
             gen_sun: false,
             shoot: false,
+            hurt_until: 0.0,
+            alpha: 1.0,
+            stats,
+            planted_time: 0.0,
+            armed: false,
+            next_action_time: 0.0,
         }
     }
 
@@ -59,7 +71,10 @@ impl PlantSprite {
 
 impl Update for PlantSprite {
     fn draw(&self, context: &web_sys::CanvasRenderingContext2d) {
+        context.save();
+        context.set_global_alpha(self.alpha);
         self.sprite.draw(context);
+        context.restore();
     }
 
     fn get_artist(&mut self) -> &mut dyn Draw {
@@ -128,5 +143,52 @@ impl Update for PlantSprite {
 
     fn set_shoot(&mut self, shoot: bool) {
         self.shoot = shoot;
+    }
+
+    fn get_life(&self) -> f64 {
+        self.life
+    }
+
+    fn set_life(&mut self, life: f64) {
+        self.life = life;
+    }
+
+    fn set_hurt(&mut self, now: f64) {
+        self.hurt_until = now + 120.0;
+    }
+
+    fn update_hurt(&mut self, now: f64) {
+        self.alpha = match self.hurt_until > 0.0 && now < self.hurt_until {
+            true => 0.5,
+            false => 1.0,
+        };
+    }
+
+    fn stats(&self) -> PlantStats {
+        self.stats
+    }
+
+    fn planted_time(&self) -> f64 {
+        self.planted_time
+    }
+
+    fn set_planted_time(&mut self, now: f64) {
+        self.planted_time = now;
+    }
+
+    fn is_armed(&self) -> bool {
+        self.armed
+    }
+
+    fn set_armed(&mut self, armed: bool) {
+        self.armed = armed;
+    }
+
+    fn next_action_time(&self) -> f64 {
+        self.next_action_time
+    }
+
+    fn set_next_action_time(&mut self, now: f64) {
+        self.next_action_time = now;
     }
 }

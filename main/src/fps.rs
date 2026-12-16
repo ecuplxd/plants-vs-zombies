@@ -33,9 +33,7 @@ impl Fps {
             self.last_fps_update_time = now;
             self.display = Fps::format(self.value);
 
-            unsafe {
-                log!("{} fps", &self.display);
-            }
+            log!("{} fps", &self.display);
         }
     }
 

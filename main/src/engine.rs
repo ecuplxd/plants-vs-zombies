@@ -86,9 +86,10 @@ impl Engine {
                     .await
                     .iter()
                     .map(|json| LevelData::new_from_json(json))
-                    .for_each(|level| game.leval_data.extend(level));
+                    .for_each(|level| game.level_data.extend(level));
 
-                game.cur_level = game.leval_data.get(0).unwrap().clone();
+                game.cur_level = game.level_data.get(0).unwrap().clone();
+                game.level_results = vec![false; game.level_data.len()];
                 game.builder.sheets.extend(loader.load_images().await);
                 game.init();
             }

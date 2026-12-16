@@ -45,14 +45,7 @@ impl WalkBehavior {
         } = *sprite.get_draw_info().unwrap();
         let (left, top) = match is_vertical {
             true => (left, top + frame_offset),
-            false => {
-                let left = match left < 0.0 {
-                    true => 900.0,
-                    false => left - frame_offset,
-                };
-
-                (left, top)
-            }
+            false => (left - frame_offset, top),
         };
 
         return Pos::new(left, top);
@@ -68,7 +61,9 @@ impl Behavior for WalkBehavior {
         _mouse_pos: &Pos,
         _context: &web_sys::CanvasRenderingContext2d,
     ) {
-        let frame_offset = Fps::cal_pixel_frame(self.rate, now, last_animation_frame_time);
+        let speed_factor = sprite.speed_factor(now);
+        let frame_offset =
+            Fps::cal_pixel_frame(self.rate, now, last_animation_frame_time) * speed_factor;
         let is_vertical = self.direction == Direction::Vertical;
 
         self.offset += frame_offset;
@@ -81,9 +76,17 @@ impl Behavior for WalkBehavior {
         }
 
         let new_pos = self.get_latest_pos(sprite, frame_offset);
+        let out_of_screen = match is_vertical {
+            true => false,
+            false => match self.rate >= 0.0 {
+                // 向左走：走出左侧边界才隐藏
+                true => new_pos.left < 0.0,
+                // 向右走：走出右侧边界才隐藏
+                false => new_pos.left > 900.0,
+            },
+        };
 
-        // TODO：优化
-        if new_pos.left > 900.0 || new_pos.left < 0.0 {
+        if out_of_screen {
             self.stop(now);
             sprite.toggle();
 
